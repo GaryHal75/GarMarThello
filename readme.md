@@ -1,120 +1,96 @@
-# Othello Web App (Flask + ngrok)
+# GarMarThello
 
-## Overview
-
-Build a simple two-player Othello game you and Martha can play remotely
-via a browser.
-
-------------------------------------------------------------------------
-
-## Architecture
-
--   **Backend:** Flask (Python)
--   **Frontend:** HTML/CSS/JavaScript
--   **Sync:** Polling (simple)
--   **Exposure:** ngrok
-
-------------------------------------------------------------------------
+A simple two-player Othello web app built with Flask, HTML, CSS, and JavaScript. It works on desktop and mobile, supports local network play, and includes an in-app rules panel for quick reference.
 
 ## Features
 
--   8x8 board
--   Turn-based play
--   Valid move detection
--   Piece flipping logic
--   Shared game state
--   Reset game
-
-------------------------------------------------------------------------
+- 8x8 Othello board
+- Turn-based move enforcement
+- Valid move detection with highlighted move markers
+- Automatic piece flipping
+- Score display and turn indicator
+- Reset game button
+- Mobile-friendly tap controls
+- Rules panel built into the UI
+- Polling-based shared state for remote play on the same network
 
 ## Project Structure
 
-    /othello
-      app.py
-      templates/
-        index.html
-      static/
-        script.js
-        styles.css
-      state.json (optional)
-
-------------------------------------------------------------------------
-
-## Backend (Flask)
-
-### Endpoints
-
--   `GET /state` → returns board + turn
--   `POST /move` → submit move
--   `POST /reset` → reset game
-
-### Basic Board Setup
-
-``` python
-board = [[0]*8 for _ in range(8)]
-# 0 = empty, 1 = black, 2 = white
+```text
+GarMarThello/
+  app.py
+  requirements.txt
+  readme.md
+  templates/
+    index.html
+  static/
+    script.js
+    styles.css
 ```
 
-------------------------------------------------------------------------
+## Requirements
 
-## Game Logic
+- Python 3.12+
+- Flask 3.0.3
 
-### Core Requirements
+## Environment Setup
 
--   Check all 8 directions for valid moves
--   Flip opponent pieces when enclosed
--   Enforce turns
+This project uses a local `.env` file for configuration and keeps it out of git.
 
-------------------------------------------------------------------------
+Example values:
 
-## Frontend
+```env
+SECRET_KEY=replace-with-a-secret-key
+HOST=0.0.0.0
+PORT=5021
+FLASK_DEBUG=true
+```
 
--   Render grid
--   Click to send move
--   Poll `/state` every 1--2 seconds
+The tracked example file is `.env.example`. The real `.env` file is ignored by `.gitignore`.
 
-------------------------------------------------------------------------
+## Run Locally
 
-## ngrok Setup
+Create and activate the virtual environment if needed:
 
-Run Flask:
+```bash
+python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+```
 
-``` bash
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the app:
+
+```bash
 python app.py
 ```
 
-Expose it:
+Open it in a browser:
 
-``` bash
-ngrok http 5000
-```
+- On the same computer: `http://127.0.0.1:5021`
+- On your phone or another device on the same Wi-Fi: `http://YOUR-LAN-IP:5021`
 
-Share URL with Martha.
+## API Endpoints
 
-------------------------------------------------------------------------
+- `GET /state` returns the current board, turn, score, winner, and valid moves
+- `POST /move` submits a move with JSON like `{"row": 2, "col": 3}`
+- `POST /reset` resets the board to the starting position
 
-## Optional Improvements
+## How It Works
 
--   Highlight valid moves
--   Score display
--   Player identity system
--   Persistent storage (JSON or SQLite)
--   WebSockets instead of polling
-
-------------------------------------------------------------------------
-
-## Estimated Build Time
-
-6--10 hours total
-
-------------------------------------------------------------------------
+- Black moves first
+- A move must capture at least one opponent piece
+- Captured pieces are flipped automatically
+- If a player has no valid move, that turn is skipped
+- The game ends when neither player can move
+- The player with more pieces on the board wins
 
 ## Notes
 
--   Keep first version simple
--   Focus on game logic + sync
--   Polish later
-
-------------------------------------------------------------------------
-
-Enjoy building and playing!
+- The frontend polls `/state` every 3 seconds
+- The board uses button elements, so it works with mouse clicks and phone taps
+- This is a development-friendly setup intended for simple personal play rather than production deployment
