@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Othello</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <div class="layout">
+        <section class="panel game-panel">
+          <div class="heading-row">
+            <div>
+              <p class="eyebrow">Remote Game</p>
+              <h1>Othello</h1>
+            </div>
+            <button id="reset-button" type="button">Reset Game</button>
+          </div>
+
+          <div class="status-grid">
+            <div class="status-card turn-card">
+              <span class="label">Turn</span>
+              <strong id="turn-label">Loading...</strong>
+            </div>
+            <div class="status-card">
+              <span class="label">Black</span>
+              <strong id="black-score">0</strong>
+            </div>
+            <div class="status-card">
+              <span class="label">White</span>
+              <strong id="white-score">0</strong>
+            </div>
+          </div>
+
+          <p id="message" class="message">Fetching game state...</p>
+
+          <div id="board" class="board" aria-label="Othello board"></div>
+        </section>
+
+        <aside class="panel rules-panel">
+          <div class="rules-header">
+            <div>
+              <p class="eyebrow">Quick Help</p>
+              <h2>How To Play</h2>
+            </div>
+            <button
+              id="rules-toggle"
+              class="secondary-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="rules-content"
+            >
+              Show Rules
+            </button>
+          </div>
+
+          <div id="rules-content" class="rules-content" hidden>
+            <p class="rules-lead">
+              Othello starts with four pieces in the center: two black and two white on alternating diagonals.
+              Black moves first.
+            </p>
+            <ul class="rules-list">
+              <li>On your turn, place one piece on an empty square.</li>
+              <li>Your move must trap one or more opponent pieces in a straight line: horizontal, vertical, or diagonal.</li>
+              <li>Any trapped opponent pieces flip to your color immediately.</li>
+              <li>If you cannot make a valid move, your turn is skipped.</li>
+              <li>The game ends when neither player has a valid move.</li>
+              <li>The player with more pieces on the board at the end wins.</li>
+            </ul>
+            <p class="rules-note">
+              Gold dots mark the valid moves for the current player.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
